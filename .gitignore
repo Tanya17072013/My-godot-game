@@ -1,0 +1,7 @@
+.import/
+.export/
+export.cfg
+*.translation
+logs/
+shader_cache/
+vulkan/

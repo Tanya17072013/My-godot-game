@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3 uid="uid://csvnxwbpljvax"]
+
+[ext_resource type="Texture2D" uid="uid://bpo15nsfysutw" path="res://героиня .png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://cmqmcmct05m35" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="Gradient" id="Gradient_onrkg"]
+offsets = PackedFloat32Array(0.6882353, 1)
+colors = PackedColorArray(1, 0.9019608, 0.3137255, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i3pqv"]
+gradient = SubResource("Gradient_onrkg")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i3pqv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4flbx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_4flbx"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_onrkg"]
+lifetime_randomness = 0.34
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(20, 20, 0)
+emission_shape_scale = Vector3(280, 380, 1)
+emission_shape = 1
+emission_sphere_radius = 2.54
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_min = 6.0
+scale_max = 10.0
+color = Color(1, 0.972549, 0.023529412, 1)
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_onrkg")
+
+[node name="FlyFirefliesNode" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="FlyFirefliesNode"]
+texture = SubResource("GradientTexture2D_i3pqv")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CapsuleShape2D_onrkg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
+scale = Vector2(0.7354545, 0.69774926)
+sprite_frames = SubResource("SpriteFrames_i3pqv")
+animation = &"idle"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="CharacterBody2D/AnimatedSprite2D"]
+amount = 60
+amount_ratio = 0.8858
+texture = SubResource("CanvasTexture_4flbx")
+lifetime = 0.12
+preprocess = 10.0
+speed_scale = 1.29
+collision_base_size = 38.49
+process_material = SubResource("ParticleProcessMaterial_onrkg")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+ignore_rotation = false
+zoom = Vector2(0.3, 0.3)
+position_smoothing_enabled = true
